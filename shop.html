@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kita Luxury Wigs - Shop</title>
+
+<style>
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* BODY */
+body{
+    font-family:Arial,sans-serif;
+    background:linear-gradient(to right,#fffaf5,#ffe4ec);
+}
+
+/* HEADER */
+header{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:15px 40px;
+    background:rgba(255,105,180,0.85);
+    backdrop-filter:blur(12px);
+    box-shadow:0 4px 20px rgba(0,0,0,0.15);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+/* NAV */
+nav a{
+    margin:0 12px;
+    text-decoration:none;
+    font-weight:900;
+    font-size:16px;
+    color:white;
+    letter-spacing:2px;
+    padding:10px 22px;
+    border-radius:40px;
+    text-transform:uppercase;
+    background:linear-gradient(45deg,#ff1493,gold);
+    display:inline-block;
+}
+
+/* MAIN */
+.container{
+    display:flex;
+}
+
+/* SIDEBAR (FIXED STICKY) */
+.sidebar{
+    width:230px;
+    background:white;
+    padding:20px;
+    height:100vh;
+    position:sticky;
+    top:0;
+    overflow-y:auto;
+    box-shadow:2px 0 10px rgba(0,0,0,0.1);
+}
+
+.sidebar h3{
+    color:#ff1493;
+    font-size:26px;
+    margin-bottom:20px;
+}
+
+.sidebar button{
+    width:100%;
+    padding:14px;
+    margin-bottom:12px;
+    border:none;
+    border-radius:40px;
+    background:#f3f3f3;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.sidebar button:hover{
+    background:#ff1493;
+    color:white;
+}
+
+/* RIGHT SIDE */
+.right-content{
+    flex:1;
+    padding:30px;
+}
+
+/* SEARCH */
+.search-box{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.search-box input{
+    width:70%;
+    padding:15px;
+    border:none;
+    border-radius:40px;
+    font-size:16px;
+    outline:none;
+}
+
+/* PRODUCTS */
+.products{
+    display:flex;
+    flex-direction:column;
+    gap:25px;
+}
+
+/* CARD (LUXURY FIXED SIZE) */
+.card{
+    display:flex;
+    align-items:center;
+    gap:30px;
+    background:white;
+    padding:30px;
+    border-radius:25px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+/* IMAGE (NO CROPPING) */
+.card img{
+    width:280px;
+    height:280px;
+    object-fit:contain;
+    background:#f8f8f8;
+    border-radius:18px;
+    cursor:pointer;
+}
+
+/* TEXT AREA (RESTORED FULL DESCRIPTION) */
+.card-info{
+    flex:1;
+}
+
+.card-info h4{
+    font-size:28px;
+    margin-bottom:10px;
+    color:#222;
+}
+
+.card-info p{
+    font-size:17px;
+    color:#666;
+    line-height:1.6;
+    margin-bottom:8px;
+}
+
+.price{
+    font-size:26px;
+    font-weight:bold;
+    color:gold;
+    margin:15px 0;
+}
+
+/* BUTTON */
+.buy-btn{
+    background:#25D366;
+    color:white;
+    border:none;
+    padding:14px 30px;
+    border-radius:40px;
+    cursor:pointer;
+    font-size:15px;
+    font-weight:bold;
+}
+
+/* MODAL */
+.modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.85);
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+}
+
+.modal-box{
+    background:white;
+    width:90%;
+    max-width:500px;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    position:relative;
+}
+
+.modal-box img{
+    width:100%;
+    max-height:400px;
+    object-fit:contain;
+}
+
+.close{
+    position:absolute;
+    top:10px;
+    right:15px;
+    font-size:28px;
+    cursor:pointer;
+}
+
+.order-btn{
+    width:100%;
+    padding:14px;
+    margin-top:15px;
+    border:none;
+    border-radius:40px;
+    background:#25D366;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+.container{flex-direction:column;}
+.sidebar{width:100%; height:auto; position:relative;}
+.card{flex-direction:column;text-align:center;}
+.card img{width:100%;height:auto;}
+.search-box input{width:90%;}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+<a href="#">HOME</a>
+<a href="#">SHOP</a>
+<a href="#">ABOUT</a>
+<a href="#">CONTACT</a>
+</nav>
+</header>
+
+<div class="container">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+<h3>Categories</h3>
+<button onclick="filterProducts('all')">All Wigs</button>
+<button onclick="filterProducts('curly')">Curly Wigs</button>
+<button onclick="filterProducts('straight')">Straight Wigs</button>
+<button onclick="filterProducts('bob')">Bob Wigs</button>
+</div>
+
+<!-- PRODUCTS -->
+<div class="right-content">
+
+<div class="search-box">
+<input type="text" id="searchInput" onkeyup="searchProducts()" placeholder="Search wigs...">
+</div>
+
+<div class="products">
+
+<!-- CURLY -->
+<div class="card curly">
+<img src="images/curly1.jpeg" onclick="openModal('Water Wave Wig 32\"','KSh 3,500','images/curly1.jpeg')">
+<div class="card-info">
+<h4>Water Wave Wig 32"</h4>
+<p>Soft luxury curls with natural shine and volume.</p>
+<p class="price">KSh 3,500</p>
+<button class="buy-btn" onclick="openModal('Water Wave Wig 32\"','KSh 3,500','images/curly1.jpeg')">ORDER NOW</button>
+</div>
+</div>
+
+<div class="card curly">
+<img src="images/curly2.jpeg" onclick="openModal('Deep Wave Wig 24\"','KSh 4,300','images/curly2.jpeg')">
+<div class="card-info">
+<h4>Deep Wave Wig 24"</h4>
+<p>Defined deep curls with bounce.</p>
+<p class="price">KSh 4,300</p>
+<button class="buy-btn" onclick="openModal('Deep Wave Wig 24\"','KSh 4,300','images/curly2.jpeg')">ORDER NOW</button>
+</div>
+</div>
+
+<div class="card curly">
+<img src="images/curly3.jpeg" onclick="openModal('Afro Curly Wig','KSh 4,000','images/curly3.jpeg')">
+<div class="card-info">
+<h4>Afro Curly Wig</h4>
+<p>Full natural afro curls luxury look.</p>
+<p class="price">KSh 4,000</p>
+<button class="buy-btn" onclick="openModal('Afro Curly Wig','KSh 4,000','images/curly3.jpeg')">ORDER NOW</button>
+</div>
+</div>
+
+<!-- STRAIGHT -->
+<div class="card straight">
+<img src="images/straight1.jpeg" onclick="openModal('Silky Straight Wig','KSh 3,200','images/straight1.jpeg')">
+<div class="card-info">
+<h4>Silky Straight Wig</h4>
+<p>Smooth premium straight hair.</p>
+<p class="price">KSh 3,200</p>
+<button class="buy-btn" onclick="openModal('Silky Straight Wig','KSh 3,200','images/straight1.jpeg')">ORDER NOW</button>
+</div>
+</div>
+
+<div class="card straight">
+<img src="images/straight2.jpeg" onclick="openModal('Bone Straight Wig','KSh 4,500','images/straight2.jpeg')">
+<div class="card-info">
+<h4>Bone Straight Wig</h4>
+<p>Ultra silky luxury finish.</p>
+<p class="price">KSh 4,500</p>
+<button class="buy-btn" onclick="openModal('Bone Straight Wig','KSh 4,500','images/straight2.jpeg')">ORDER NOW</button>
+</div>
+</div>
+
+<!-- BOB -->
+<div class="card bob">
+<img src="images/bob1.jpeg" onclick="openModal('Classic Bob Wig','KSh 4,000','images/bob1.jpeg')">
+<div class="card-info">
+<h4>Classic Bob Wig</h4>
+<p>Elegant short bob style.</p>
+<p class="price">KSh 4,000</p>
+<button class="buy-btn" onclick="openModal('Classic Bob Wig','KSh 4,000','images/bob1.jpeg')">ORDER NOW</button>
+</div>
+</div>
+
+<div class="card bob">
+<img src="images/bob2.jpeg" onclick="openModal('Curly Bob Wig','KSh 4,200','images/bob2.jpeg')">
+<div class="card-info">
+<h4>Curly Bob Wig</h4>
+<p>Soft curly luxury bob.</p>
+<p class="price">KSh 4,200</p>
+<button class="buy-btn" onclick="openModal('Curly Bob Wig','KSh 4,200','images/bob2.jpeg')">ORDER NOW</button>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+
+<div class="modal-box">
+
+<span class="close" onclick="closeModal()">×</span>
+
+<img id="mimg">
+<h3 id="mtitle"></h3>
+<p id="mprice"></p>
+
+<button class="order-btn" onclick="goToOrder()">ORDER ON WHATSAPP</button>
+
+</div>
+</div>
+
+<script>
+
+let selectedProduct="";
+
+function openModal(title,price,img){
+    document.getElementById("modal").style.display="flex";
+    document.getElementById("mtitle").innerText=title;
+    document.getElementById("mprice").innerText=price;
+    document.getElementById("mimg").src=img;
+    selectedProduct=title+" - "+price;
+}
+
+function closeModal(){
+    document.getElementById("modal").style.display="none";
+}
+
+function goToOrder(){
+    let phone="254701172113";
+    let msg="Hello I want to order "+selectedProduct;
+    let url="https://wa.me/"+phone+"?text="+encodeURIComponent(msg);
+    window.open(url,"_blank");
+}
+
+function filterProducts(type){
+    let cards=document.querySelectorAll(".card");
+    cards.forEach(c=>{
+        c.style.display=(type==="all"||c.classList.contains(type))?"flex":"none";
+    });
+}
+
+function searchProducts(){
+    let input=document.getElementById("searchInput").value.toLowerCase();
+    document.querySelectorAll(".card").forEach(c=>{
+        c.style.display=c.innerText.toLowerCase().includes(input)?"flex":"none";
+    });
+}
+
+</script>
+
+</body>
+</html>

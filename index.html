@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kita Luxury Wigs</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Playfair Display', serif;
+    background: linear-gradient(to right, #fffaf5, #ffe4ec);
+}
+
+/* HEADER */
+header {
+    height: auto;
+    padding: 10px 40px;
+}
+.logo {
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    height: 70px;
+    width: auto;
+    object-fit: contain;
+}
+nav a {
+    margin-left: 25px;
+    text-decoration: none;
+    font-weight: 900;
+    font-size: 17px;
+    color: white;
+    letter-spacing: 2px;
+    padding: 10px 20px;
+    border-radius: 30px;
+    text-transform: uppercase;
+    background: linear-gradient(45deg, #ff69b4, gold);
+    box-shadow: 0 0 12px rgba(255,215,0,0.5);
+    transition: 0.4s;
+    display: inline-block;
+}
+
+/* HOVER */
+nav a:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 0 18px rgba(255,215,0,0.8);
+}
+
+/* CLICK EFFECT */
+nav a:active {
+    transform: scale(0.95);
+}
+/* HERO WRAPPER */
+.hero {
+    display: flex;
+    height: 90vh;
+    width: 100%;
+    overflow: hidden;
+}
+
+/* FIX ORDER: IMAGE LEFT, TEXT RIGHT */
+.hero-model {
+    order: 1;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fff0f5;
+}
+
+.hero-text {
+    order: 2;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px;
+    background: linear-gradient(to right, #ffe4ec, #ffc1da);
+    transform: translateY(-60px);
+}
+
+/* FIX HEIGHT ALIGNMENT */
+.hero-model,
+.hero-text {
+    height: 100%;
+}
+
+/* IMAGE (FULL SIZE, CLEAN) */
+.hero-model img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* TEXT */
+.hero-text h4 {
+    color: white;
+    background: linear-gradient(45deg, #ff1493, gold);
+    display: inline-block;
+    padding: 6px 18px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    box-shadow: 0 0 15px rgba(255,215,0,0.5);
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+.hero-text h1 {
+    font-size: 65px;
+    margin: 10px 0;
+}
+
+.luxury {
+    background: linear-gradient(45deg, gold, #ff1493, gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 900;
+    font-size: 80px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+.hero-text .wigs {
+    color: #ff69b4;
+}
+
+.hero-text p {
+    font-family: 'Great Vibes', cursive;
+    font-size: 32px;
+    font-weight: 700;
+    color: #ff1493;
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px rgba(255, 20, 147, 0.5);
+    margin-top: 10px;
+}
+
+/* BUTTON */
+.btn {
+    margin-top: 15px;
+    background: linear-gradient(45deg, #ff1493, gold);
+    color: white;
+    border: none;
+    padding: 20px 120px;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    border-radius: 60px;
+    cursor: pointer;
+    text-transform: uppercase;
+    box-shadow: 0 0 25px rgba(255,215,0,0.8);
+    transition: 0.4s;
+
+    /* MOVE IN & OUT EFFECT */
+    animation: pulseMove 1.5s infinite ease-in-out;
+}
+
+/* HOVER */
+.btn:hover {
+    animation-play-state: paused;
+    transform: scale(1.08);
+}
+
+/* CLICK */
+.btn:active {
+    transform: scale(0.96);
+}
+
+/* ANIMATION */
+@keyframes pulseMove {
+
+    0%{
+        transform: scale(1);
+        box-shadow: 0 0 20px rgba(255,215,0,0.7);
+    }
+
+    50%{
+        transform: scale(1.12);
+        box-shadow: 0 0 40px rgba(255,215,0,1);
+    }
+
+    100%{
+        transform: scale(1);
+        box-shadow: 0 0 20px rgba(255,215,0,0.7);
+    }
+
+}
+/* FEATURES */
+.features {
+    display: flex;
+    justify-content: space-around;
+    padding: 50px;
+    background: black;
+    text-align: center;
+}
+
+.feature h3 {
+    color: gold;
+}
+
+.feature p {
+    color: #ccc;
+}
+/* =========================
+   MOBILE RESPONSIVE FIXES
+========================= */
+@media (max-width: 768px) {
+    @media (max-width: 768px) {
+    .logo img {
+        height: 50px;
+    }
+}
+
+    /* HEADER */
+    header {
+        flex-direction: column;
+        height: auto;
+        padding: 10px;
+        text-align: center;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px;
+        font-size: 12px;
+        padding: 8px 12px;
+    }
+
+    /* HERO */
+    .hero {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .hero-text {
+        padding: 25px;
+        transform: none;
+        text-align: center;
+    }
+
+    .hero-text h1 {
+        font-size: 32px;
+    }
+
+    .luxury {
+        font-size: 40px;
+    }
+
+    .hero-text p {
+        font-size: 20px;
+    }
+
+    .btn {
+        padding: 14px 40px;
+        font-size: 16px;
+        width: 100%;
+    }
+
+    /* FEATURES */
+    .features {
+        flex-direction: column;
+        gap: 20px;
+        padding: 30px;
+    }
+
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+   <div class="logo">
+    <img src="logo.jpeg">
+   </div>
+
+   <nav>
+    <a href="index.html">HOME</a>
+    <a href="shop.html">SHOP</a>
+    <a href="about.html">ABOUT</a>
+    <a href="contact.html">CONTACT</a>
+   </nav>
+</header>
+
+<section class="hero">
+
+    <!-- LEFT (IMAGE NOW LEFT) -->
+    <div class="hero-model">
+        <img src="girl.png.jpeg.png">
+    </div>
+
+    <!-- RIGHT (TEXT) -->
+    <div class="hero-text">
+        <h4>PREMIUM QUALITY</h4>
+
+        <h1>
+            <span class="luxury">LUXURY</span>
+            <span class="wigs">WIGS</span>
+        </h1>
+
+        <p>For the Bold, the Beautiful & the Confident</p>
+
+        <a href="shop.html">
+            <button class="btn">SHOP NOW →</button>
+        </a>
+    </div>
+
+</section>
+
+<section class="features">
+
+    <div class="feature">
+        <h3>Premium Quality</h3>
+        <p>100% Human Hair</p>
+    </div>
+
+    <div class="feature">
+        <h3>Secure Payments</h3>
+        <p>Safe Checkout</p>
+    </div>
+
+    <div class="feature">
+        <h3>Fast Shipping</h3>
+        <p>Quick Delivery</p>
+    </div>
+
+    <div class="feature">
+        <h3>Customer Support</h3>
+        <p>We’re here to help</p>
+    </div>
+
+</section>
+
+</body>
+</html>
